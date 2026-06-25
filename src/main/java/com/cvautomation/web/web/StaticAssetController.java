@@ -16,7 +16,7 @@ public class StaticAssetController {
     @GetMapping("/favicon.ico")
     public ResponseEntity<Resource> favicon() {
         return ResponseEntity.ok()
-                .cacheControl(CacheControl.maxAge(1, TimeUnit.DAYS))
+                .cacheControl(CacheControl.noCache().mustRevalidate())
                 .contentType(MediaType.parseMediaType("image/x-icon"))
                 .body(new ClassPathResource("static/favicon.ico"));
     }
