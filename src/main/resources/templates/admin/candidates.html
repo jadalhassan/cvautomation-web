@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="csrfToken" type="java.lang.String"*/-->
+<!--/*@thymesVar id="candidates" type="java.util.List"*/-->
+<!--/*@thymesVar id="candidate" type="com.cvautomation.web.web.AdminController.CandidateListItem"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Candidate CVs</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">B</span>
+            <span>BLOM Console</span>
+        </div>
+        <nav class="nav" th:replace="~{fragments/nav :: adminNav(${csrfToken})}"></nav>
+    </header>
+
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">Profile Repository</p>
+            <h1>Candidate CVs</h1>
+            <p class="subtle">Review all profile records captured by the mailbox processing workflow.</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Contact</th>
+                    <th>Track</th>
+                    <th>CV File</th>
+                    <th>Processed Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="candidate : ${candidates}">
+                    <td data-label="Name" th:text="${candidate.candidateName()}">Candidate Name</td>
+                    <td data-label="Contact">
+                        <div th:text="${candidate.emailAddress()}">candidate@example.com</div>
+                        <div class="subtle" th:text="${candidate.phoneNumber()}">+9613123456</div>
+                    </td>
+                    <td data-label="Track"><span class="candidate-badge" th:text="${candidate.track()}">sb</span></td>
+                    <td data-label="CV File" th:text="${candidate.fileName()}">cv.pdf</td>
+                    <td data-label="Processed Date" th:text="${candidate.processedAt() == null ? '' : #temporals.format(candidate.processedAt(), 'yyyy-MM-dd HH:mm')}">2026-06-22 09:00</td>
+                    <td data-label="Status" th:text="${candidate.duplicate() ? 'Duplicate record' : 'Original record'}">Original record</td>
+                    <td data-label="Action">
+                        <a class="button ghost" th:href="@{/admin/candidates/{id}/cv(id=${candidate.id()})}">Download CV</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(candidates)}">
+                    <td colspan="7">No CV records have been processed yet.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

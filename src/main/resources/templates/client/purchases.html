@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="csrfToken" type="java.lang.String"*/-->
+<!--/*@thymesVar id="client" type="com.cvautomation.web.model.Client"*/-->
+<!--/*@thymesVar id="purchases" type="java.util.List"*/-->
+<!--/*@thymesVar id="purchase" type="com.cvautomation.web.web.ClientPortalController.PurchaseHistoryListItem"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Access History</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">B</span>
+            <span>BLOM Talent Exchange</span>
+        </div>
+        <nav class="nav" th:replace="~{fragments/nav :: clientNav(${client}, ${csrfToken}, null)}"></nav>
+    </header>
+
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">Viewed Profiles</p>
+            <h1>Access History</h1>
+            <p class="subtle">Review every profile and CV opened by this account.</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Candidate</th>
+                    <th>Contact</th>
+                    <th>Track</th>
+                    <th>Accessed Date</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="purchase : ${purchases}">
+                    <td data-label="Candidate" th:text="${purchase.candidateName()}">Candidate Name</td>
+                    <td data-label="Contact">
+                        <div th:text="${purchase.emailAddress()}">candidate@example.com</div>
+                        <div class="subtle" th:text="${purchase.phoneNumber()}">+9613123456</div>
+                    </td>
+                    <td data-label="Track"><span class="candidate-badge" th:text="${purchase.track()}">sb</span></td>
+                    <td data-label="Accessed Date" th:text="${purchase.viewedAt() == null ? '' : #temporals.format(purchase.viewedAt(), 'yyyy-MM-dd HH:mm')}">2026-06-22 09:00</td>
+                    <td data-label="Actions">
+                        <div class="row-actions">
+                            <a class="button" th:href="@{/{username}/candidates/{id}(username=${client.username},id=${purchase.candidateId()})}">View Profile</a>
+                            <a class="button ghost" th:href="@{/{username}/candidates/{id}/cv(username=${client.username},id=${purchase.candidateId()})}">Download CV</a>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(purchases)}">
+                    <td colspan="5">No profiles have been opened yet.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

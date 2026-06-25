@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="clientName" type="java.lang.String"*/-->
+<!--/*@thymesVar id="rawApiKey" type="java.lang.String"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API Key Generated</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="auth-shell">
+    <section class="panel auth-panel">
+        <div class="brand">
+            <span class="brand-mark">B</span>
+            <span>BLOM Console</span>
+        </div>
+        <p class="eyebrow">API Key Generated</p>
+        <h1 th:text="${clientName}">User name</h1>
+        <div class="notice warning">Copy this API key now. Existing API keys cannot be viewed because only the hash is stored. Use Reset API Key to generate a new visible key.</div>
+        <code class="key-block" th:text="${rawApiKey}">api-key</code>
+        <div class="actions">
+            <a class="button" th:href="@{/admin/users}">Return to Users</a>
+            <a class="button ghost" th:href="@{/swagger-ui.html}" target="_blank" rel="noopener">Open Swagger</a>
+            <a class="button ghost" th:href="@{/login}">Open Sign-in</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

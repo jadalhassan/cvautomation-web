@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="csrfToken" type="java.lang.String"*/-->
+<!--/*@thymesVar id="clients" type="java.util.List"*/-->
+<!--/*@thymesVar id="client" type="com.cvautomation.web.web.AdminController.ClientListItem"*/-->
+<!--/*@thymesVar id="message" type="java.lang.String"*/-->
+<!--/*@thymesVar id="error" type="java.lang.String"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Users</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">B</span>
+            <span>BLOM Console</span>
+        </div>
+        <nav class="nav" th:replace="~{fragments/nav :: adminNav(${csrfToken})}"></nav>
+    </header>
+
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">Account Management</p>
+            <h1>Users</h1>
+            <p class="subtle">Manage portal credentials, API keys, and account access.</p>
+        </div>
+        <a class="button" th:href="@{/admin/users/new}">Create User</a>
+    </section>
+
+    <p class="notice success" th:if="${message}" th:text="${message}">Request completed successfully.</p>
+    <p class="notice error" th:if="${error}" th:text="${error}">Unable to complete the request.</p>
+
+    <section class="panel">
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Username</th>
+                    <th>API Key</th>
+                    <th>Created Date</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="client : ${clients}">
+                    <td data-label="Name" th:text="${client.name()}">User</td>
+                    <td data-label="Email" th:text="${client.email()}">user@example.com</td>
+                    <td data-label="Username" th:text="${client.username()}">user-name</td>
+                    <td data-label="API Key"><span class="candidate-badge" th:text="${client.maskedApiKey()}">****abcd</span></td>
+                    <td data-label="Created Date" th:text="${#temporals.format(client.createdAt(), 'yyyy-MM-dd HH:mm')}">2026-06-22 09:00</td>
+                    <td data-label="Actions">
+                        <div class="row-actions">
+                            <a class="button ghost" th:href="@{/admin/users/{id}/edit(id=${client.id()})}">Edit</a>
+                            <form method="post" th:action="@{/admin/users/{id}/api-key(id=${client.id()})}">
+                                <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                                <button type="submit">Reset API Key</button>
+                            </form>
+                            <form method="post" th:action="@{/admin/users/{id}/delete(id=${client.id()})}">
+                                <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                                <button class="danger" type="submit" onclick="return confirm('Delete this account and all related access records?')">Delete Account</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(clients)}">
+                    <td colspan="6">No accounts have been created yet.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

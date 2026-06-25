@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="csrfToken" type="java.lang.String"*/-->
+<!--/*@thymesVar id="purchases" type="java.util.List"*/-->
+<!--/*@thymesVar id="purchase" type="com.cvautomation.web.web.AdminController.PurchaseListItem"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Purchases</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">B</span>
+            <span>BLOM Console</span>
+        </div>
+        <nav class="nav" th:replace="~{fragments/nav :: adminNav(${csrfToken})}"></nav>
+    </header>
+
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">Audit Trail</p>
+            <h1>Purchases</h1>
+            <p class="subtle">Review profile access activity for audit and future reporting.</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Accessed Date</th>
+                    <th>User</th>
+                    <th>Candidate</th>
+                    <th>Track</th>
+                    <th>Billing Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="purchase : ${purchases}">
+                    <td data-label="Accessed Date" th:text="${#temporals.format(purchase.viewedAt(), 'yyyy-MM-dd HH:mm')}">2026-06-22 09:00</td>
+                    <td data-label="User" th:text="${purchase.clientName()}">User</td>
+                    <td data-label="Candidate" th:text="${purchase.candidateName()}">Candidate</td>
+                    <td data-label="Track"><span class="candidate-badge" th:text="${purchase.track()}">sb</span></td>
+                    <td data-label="Billing Status">Not billed</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(purchases)}">
+                    <td colspan="5">No candidate profile access has been recorded yet.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

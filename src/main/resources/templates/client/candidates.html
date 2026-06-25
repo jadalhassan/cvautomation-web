@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="csrfToken" type="java.lang.String"*/-->
+<!--/*@thymesVar id="client" type="com.cvautomation.web.model.Client"*/-->
+<!--/*@thymesVar id="keyword" type="java.lang.String"*/-->
+<!--/*@thymesVar id="page" type="java.lang.Integer"*/-->
+<!--/*@thymesVar id="result" type="com.cvautomation.web.api.dto.CandidateListResponse"*/-->
+<!--/*@thymesVar id="candidate" type="com.cvautomation.web.api.dto.CandidateListItemResponse"*/-->
+<!--/*@thymesVar id="savedCandidateIds" type="java.util.Set"*/-->
+<!--/*@thymesVar id="hasPrevious" type="java.lang.Boolean"*/-->
+<!--/*@thymesVar id="hasNext" type="java.lang.Boolean"*/-->
+<!--/*@thymesVar id="message" type="java.lang.String"*/-->
+<!--/*@thymesVar id="error" type="java.lang.String"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Browse Candidates</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">B</span>
+            <span>BLOM Talent Exchange</span>
+        </div>
+        <nav class="nav" th:replace="~{fragments/nav :: clientNav(${client}, ${csrfToken}, null)}"></nav>
+    </header>
+
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">Candidate Directory</p>
+            <h1>Search Candidates</h1>
+            <p class="subtle">Search by track or keyword.</p>
+        </div>
+    </section>
+
+    <p class="notice success" th:if="${message}" th:text="${message}">Request completed successfully.</p>
+    <p class="notice error" th:if="${error}" th:text="${error}">Unable to complete the request.</p>
+
+    <section class="panel panel-pad">
+        <form class="searchbar" method="get" th:action="@{/{username}/candidates(username=${client.username})}">
+            <div class="field search-main">
+                <label for="keyword-search">Track or Keyword</label>
+                <input id="keyword-search" name="keyword" th:value="${keyword}" placeholder="Track or keyword" autofocus>
+            </div>
+            <button type="submit">Search candidates</button>
+        </form>
+
+        <div th:if="${result}">
+            <div class="metric-strip">
+                <div class="metric">
+                    <span class="subtle">Search</span>
+                    <strong th:text="${#strings.isEmpty(keyword) ? 'Any' : keyword}">Any</strong>
+                </div>
+                <div class="metric">
+                    <span class="subtle">Candidates</span>
+                    <strong th:text="${result.totalCount()}">0</strong>
+                </div>
+                <div class="metric">
+                    <span class="subtle">Page</span>
+                    <strong th:text="${result.page() + 1}">1</strong>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Candidate</th>
+                        <th>Match</th>
+                        <th>Processed Date</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="candidate : ${result.candidates()}">
+                        <td data-label="Candidate"><span class="candidate-badge" th:text="${candidate.maskedName()}">Karim A.</span></td>
+                        <td data-label="Match" class="snippet-cell" th:text="${candidate.matchSnippet()}">Matched keywords: Java, Spring Boot</td>
+                        <td data-label="Processed Date" th:text="${candidate.processedAt() == null ? '' : #temporals.format(candidate.processedAt(), 'yyyy-MM-dd HH:mm')}">2026-06-22 09:00</td>
+                        <td data-label="Actions">
+                            <div class="row-actions">
+                                <form method="post" th:action="@{/{username}/candidates/{id}/buy(username=${client.username},id=${candidate.candidateId()})}">
+                                    <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                                    <button type="submit">View Profile</button>
+                                </form>
+                                <form th:if="${!savedCandidateIds.contains(candidate.candidateId())}" method="post" th:action="@{/{username}/candidates/{id}/save(username=${client.username},id=${candidate.candidateId()})}">
+                                    <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                                    <input type="hidden" name="track" th:value="${keyword}">
+                                    <input type="hidden" name="page" th:value="${page}">
+                                    <button class="icon-button heart" type="submit" title="Save profile" aria-label="Save profile">
+                                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                            <path d="M20.8 4.6c-1.9-1.9-5-1.9-6.9 0L12 6.5l-1.9-1.9c-1.9-1.9-5-1.9-6.9 0s-1.9 5 0 6.9L12 20.3l8.8-8.8c1.9-1.9 1.9-5 0-6.9Z" stroke-width="2" stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                </form>
+                                <form th:if="${savedCandidateIds.contains(candidate.candidateId())}" method="post" th:action="@{/{username}/candidates/{id}/unsave(username=${client.username},id=${candidate.candidateId()})}">
+                                    <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                                    <input type="hidden" name="track" th:value="${keyword}">
+                                    <input type="hidden" name="page" th:value="${page}">
+                                    <button class="icon-button heart is-saved" type="submit" title="Remove from saved profiles" aria-label="Remove from saved profiles">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M20.8 4.6c-1.9-1.9-5-1.9-6.9 0L12 6.5l-1.9-1.9c-1.9-1.9-5-1.9-6.9 0s-1.9 5 0 6.9L12 20.3l8.8-8.8c1.9-1.9 1.9-5 0-6.9Z"/>
+                                        </svg>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(result.candidates())}">
+                        <td colspan="4">No candidates were found for this search.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="actions">
+                <a class="button ghost" th:if="${hasPrevious}" th:href="@{/{username}/candidates(username=${client.username}, keyword=${keyword}, page=${page - 1})}">Previous</a>
+                <a class="button ghost" th:if="${hasNext}" th:href="@{/{username}/candidates(username=${client.username}, keyword=${keyword}, page=${page + 1})}">Next</a>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

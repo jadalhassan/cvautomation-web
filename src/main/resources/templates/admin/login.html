@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="csrfToken" type="java.lang.String"*/-->
+<!--/*@thymesVar id="error" type="java.lang.String"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Console Sign-in</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="auth-shell">
+    <section class="panel auth-panel">
+        <div class="brand">
+            <span class="brand-mark">B</span>
+            <span>BLOM Console</span>
+        </div>
+        <p class="eyebrow">Management Console</p>
+        <h1>Console Sign-in</h1>
+        <p class="subtle">Manage accounts, API keys, profile records, and access logs.</p>
+        <p class="notice error" th:if="${error}" th:text="${error}">Invalid username or password.</p>
+        <form class="form-stack" method="post" th:action="@{/admin/login}">
+            <input type="hidden" name="_csrf" th:value="${csrfToken}">
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" required autofocus>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" required>
+            </div>
+            <div class="actions">
+                <button type="submit">Sign in</button>
+                <a class="button ghost" th:href="@{/login}">Go to sign-in</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

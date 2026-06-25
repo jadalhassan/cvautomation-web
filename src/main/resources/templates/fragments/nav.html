@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="csrfToken" type="java.lang.String"*/-->
+<!--/*@thymesVar id="client" type="com.cvautomation.web.model.Client"*/-->
+<!--/*@thymesVar id="selectedCandidate" type="com.cvautomation.web.api.dto.CandidateDetailResponse"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<nav class="nav" th:fragment="adminNav(csrfToken)">
+    <a th:href="@{/admin/users}">Users</a>
+    <a th:href="@{/admin/candidates}">Candidate CVs</a>
+    <a th:href="@{/admin/purchases}">Purchases</a>
+    <a th:href="@{/admin/password-resets}">Reset Stats</a>
+    <a th:href="@{/admin/change-password}">Change Password</a>
+    <a th:href="@{/swagger-ui.html}" target="_blank" rel="noopener">Swagger</a>
+    <a th:href="@{/h2-console}" target="_blank" rel="noopener">H2 DB</a>
+    <span>Admin</span>
+    <form method="post" th:action="@{/admin/logout}">
+        <input type="hidden" name="_csrf" th:value="${csrfToken}">
+        <button type="submit">Sign out</button>
+    </form>
+</nav>
+
+<nav class="nav" th:fragment="clientNav(client, csrfToken, selectedCandidate)">
+    <a th:if="${selectedCandidate != null}" th:href="@{/{username}/candidates(username=${client.username}, keyword=${selectedCandidate.track()})}">Candidate Search</a>
+    <a th:unless="${selectedCandidate != null}" th:href="@{/{username}/candidates(username=${client.username})}">Candidate Search</a>
+    <a th:href="@{/{username}/saved(username=${client.username})}">Saved Profiles</a>
+    <a th:href="@{/{username}/purchases(username=${client.username})}">Access History</a>
+    <a th:href="@{/{username}/account(username=${client.username})}">Account</a>
+    <span th:text="${client.name}">User</span>
+    <form method="post" th:action="@{/{username}/logout(username=${client.username})}">
+        <input type="hidden" name="_csrf" th:value="${csrfToken}">
+        <button type="submit">Sign out</button>
+    </form>
+</nav>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="csrfToken" type="java.lang.String"*/-->
+<!--/*@thymesVar id="client" type="com.cvautomation.web.model.Client"*/-->
+<!--/*@thymesVar id="error" type="java.lang.String"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit User</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">B</span>
+            <span>BLOM Console</span>
+        </div>
+        <nav class="nav" th:replace="~{fragments/nav :: adminNav(${csrfToken})}"></nav>
+    </header>
+
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">Account Maintenance</p>
+            <h1>Edit User</h1>
+            <p class="subtle">Update portal identity, contact email, or reset the portal password.</p>
+        </div>
+    </section>
+
+    <p class="notice error" th:if="${error}" th:text="${error}">Unable to update the account.</p>
+
+    <section class="settings-grid">
+        <div class="panel panel-pad">
+            <h2>Profile</h2>
+            <form class="form-stack" method="post" th:action="@{/admin/users/{id}/edit(id=${client.id})}">
+                <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                <input type="hidden" name="email" th:value="${client.email}">
+                <input type="hidden" name="newPassword" value="">
+                <input type="hidden" name="confirmPassword" value="">
+                <div class="field">
+                    <label for="name">User Name</label>
+                    <input id="name" name="name" type="text" required maxlength="255" th:value="${client.name}" autofocus>
+                </div>
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" required maxlength="255" th:value="${client.username}">
+                </div>
+                <div class="actions">
+                    <button type="submit">Update profile</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="panel panel-pad">
+            <h2>Email</h2>
+            <form class="form-stack" method="post" th:action="@{/admin/users/{id}/edit(id=${client.id})}">
+                <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                <input type="hidden" name="name" th:value="${client.name}">
+                <input type="hidden" name="username" th:value="${client.username}">
+                <input type="hidden" name="newPassword" value="">
+                <input type="hidden" name="confirmPassword" value="">
+                <div class="field">
+                    <label for="email">Account Email</label>
+                    <input id="email" name="email" type="email" required maxlength="255" th:value="${client.email}">
+                </div>
+                <div class="actions">
+                    <button type="submit">Update email</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="panel panel-pad">
+            <h2>Password</h2>
+            <form class="form-stack" method="post" th:action="@{/admin/users/{id}/edit(id=${client.id})}">
+                <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                <input type="hidden" name="name" th:value="${client.name}">
+                <input type="hidden" name="email" th:value="${client.email}">
+                <input type="hidden" name="username" th:value="${client.username}">
+                <div class="field">
+                    <label for="newPassword">New Password</label>
+                    <input id="newPassword" name="newPassword" type="password" required minlength="8">
+                </div>
+                <div class="field">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input id="confirmPassword" name="confirmPassword" type="password" required minlength="8">
+                </div>
+                <div class="actions">
+                    <button type="submit">Update password</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="panel panel-pad">
+            <h2>Actions</h2>
+            <div class="actions">
+                <a class="button ghost" th:href="@{/admin/users}">Return to users</a>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

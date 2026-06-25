@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="csrfToken" type="java.lang.String"*/-->
+<!--/*@thymesVar id="error" type="java.lang.String"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create User</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">B</span>
+            <span>BLOM Console</span>
+        </div>
+        <nav class="nav" th:replace="~{fragments/nav :: adminNav(${csrfToken})}"></nav>
+    </header>
+
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">Account Provisioning</p>
+            <h1>Create User</h1>
+            <p class="subtle">Create portal credentials and generate a REST API key in one step.</p>
+        </div>
+    </section>
+
+    <section class="panel panel-pad">
+        <form class="form-stack" method="post" th:action="@{/admin/users}">
+            <input type="hidden" name="_csrf" th:value="${csrfToken}">
+            <p class="notice error" th:if="${error}" th:text="${error}">Unable to create the account.</p>
+            <div class="field">
+                <label for="name">User Name</label>
+                <input id="name" name="name" type="text" required maxlength="255" autofocus>
+            </div>
+            <div class="field">
+                <label for="email">Account Email</label>
+                <input id="email" name="email" type="email" required maxlength="255">
+            </div>
+            <div class="field">
+                <label for="username">Portal Username</label>
+                <input id="username" name="username" type="text" required maxlength="255">
+            </div>
+            <div class="field">
+                <label for="password">Temporary Password</label>
+                <input id="password" name="password" type="password" required>
+            </div>
+            <div class="actions">
+                <button type="submit">Create account</button>
+                <a class="button ghost" th:href="@{/admin/users}">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

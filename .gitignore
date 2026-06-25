@@ -1,0 +1,24 @@
+# Local configuration
+application-local.properties
+*.local.properties
+
+# Build output
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Runtime data and logs
+data/
+*.db
+*.mv.db
+*.lock.db
+graph-msal-*-cache.json
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db

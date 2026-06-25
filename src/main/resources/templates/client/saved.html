@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="csrfToken" type="java.lang.String"*/-->
+<!--/*@thymesVar id="client" type="com.cvautomation.web.model.Client"*/-->
+<!--/*@thymesVar id="savedCandidates" type="java.util.List"*/-->
+<!--/*@thymesVar id="candidate" type="com.cvautomation.web.web.ClientPortalController.SavedCandidateListItem"*/-->
+<!--/*@thymesVar id="message" type="java.lang.String"*/-->
+<!--/*@thymesVar id="error" type="java.lang.String"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Saved Profiles</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">B</span>
+            <span>BLOM Talent Exchange</span>
+        </div>
+        <nav class="nav" th:replace="~{fragments/nav :: clientNav(${client}, ${csrfToken}, null)}"></nav>
+    </header>
+
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">Saved for Review</p>
+            <h1>Saved Profiles</h1>
+            <p class="subtle">Review profiles saved for future consideration before opening full details.</p>
+        </div>
+        <a class="button ghost" th:href="@{/{username}/candidates(username=${client.username})}">Search More Candidates</a>
+    </section>
+
+    <p class="notice success" th:if="${message}" th:text="${message}">Request completed successfully.</p>
+    <p class="notice error" th:if="${error}" th:text="${error}">Unable to complete the request.</p>
+
+    <section class="panel">
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Candidate</th>
+                    <th>Track</th>
+                    <th>Saved Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="candidate : ${savedCandidates}">
+                    <td data-label="Candidate"><span class="candidate-badge" th:text="${candidate.displayName()}">Karim A.</span></td>
+                    <td data-label="Track" th:text="${candidate.track()}">sb</td>
+                    <td data-label="Saved Date" th:text="${candidate.savedAt() == null ? '' : #temporals.format(candidate.savedAt(), 'yyyy-MM-dd HH:mm')}">2026-06-22 09:00</td>
+                    <td data-label="Status" th:text="${candidate.purchased() ? 'Opened' : 'Saved for review'}">Saved for review</td>
+                    <td data-label="Actions">
+                        <div class="row-actions">
+                            <form th:if="${!candidate.purchased()}" method="post" th:action="@{/{username}/candidates/{id}/buy(username=${client.username},id=${candidate.candidateId()})}">
+                                <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                                <button type="submit">View Profile</button>
+                            </form>
+                            <a th:if="${candidate.purchased()}" class="button" th:href="@{/{username}/candidates/{id}(username=${client.username},id=${candidate.candidateId()})}">View Profile</a>
+                            <form method="post" th:action="@{/{username}/candidates/{id}/unsave(username=${client.username},id=${candidate.candidateId()})}">
+                                <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                                <input type="hidden" name="source" value="saved">
+                                <button class="danger" type="submit">Remove</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(savedCandidates)}">
+                    <td colspan="5">No profiles have been saved yet.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

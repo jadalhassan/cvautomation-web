@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="csrfToken" type="java.lang.String"*/-->
+<!--/*@thymesVar id="client" type="com.cvautomation.web.model.Client"*/-->
+<!--/*@thymesVar id="candidate" type="com.cvautomation.web.api.dto.CandidateDetailResponse"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Candidate Detail</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">B</span>
+            <span>BLOM Talent Exchange</span>
+        </div>
+        <nav class="nav" th:replace="~{fragments/nav :: clientNav(${client}, ${csrfToken}, ${candidate})}"></nav>
+    </header>
+
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">Profile Detail</p>
+            <h1 th:text="${candidate.candidateName()}">Candidate Name</h1>
+            <p class="subtle" th:text="'Track ' + ${candidate.track()}">Track sb</p>
+        </div>
+        <a class="button" th:href="@{/{username}/candidates/{id}/cv(username=${client.username},id=${candidate.candidateId()})}">Download CV</a>
+    </section>
+
+    <section class="panel panel-pad">
+        <dl class="detail-grid">
+            <dt>Email</dt>
+            <dd th:text="${candidate.emailAddress()}">email@example.com</dd>
+            <dt>Phone</dt>
+            <dd th:text="${candidate.phoneNumber()}">+9613123456</dd>
+            <dt>Track</dt>
+            <dd th:text="${candidate.track()}">sb</dd>
+            <dt>Matched Keywords</dt>
+            <dd th:text="${candidate.matchedKeywords()}">Java, Spring Boot</dd>
+            <dt>Processed Date</dt>
+            <dd th:text="${candidate.processedAt() == null ? '' : #temporals.format(candidate.processedAt(), 'yyyy-MM-dd HH:mm')}">2026-06-22 09:00</dd>
+        </dl>
+        <div class="actions">
+            <a class="button ghost" th:href="@{/{username}/candidates(username=${client.username}, keyword=${candidate.track()})}">Back to Search Results</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

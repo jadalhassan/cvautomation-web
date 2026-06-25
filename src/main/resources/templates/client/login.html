@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="csrfToken" type="java.lang.String"*/-->
+<!--/*@thymesVar id="error" type="java.lang.String"*/-->
+<!--/*@thymesVar id="message" type="java.lang.String"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account Sign-in</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="auth-shell">
+    <section class="panel auth-panel">
+        <div class="brand">
+            <span class="brand-mark">B</span>
+            <span>BLOM Talent Exchange</span>
+        </div>
+        <p class="eyebrow">BLOM Portal</p>
+        <h1>Account Sign-in</h1>
+        <p class="subtle">Access candidate search, saved profiles, and CV downloads.</p>
+        <p class="notice error" th:if="${error}" th:text="${error}">Invalid username or password.</p>
+        <p class="notice success" th:if="${message}" th:text="${message}">Password updated.</p>
+        <form class="form-stack" method="post" th:action="@{/login}">
+            <input type="hidden" name="_csrf" th:value="${csrfToken}">
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" required autofocus>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" required>
+            </div>
+            <div class="actions">
+                <button type="submit">Sign in</button>
+                <a class="button ghost" th:href="@{/register}">Create account</a>
+                <a class="button ghost" th:href="@{/forgot-password}">Forgot password?</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>
