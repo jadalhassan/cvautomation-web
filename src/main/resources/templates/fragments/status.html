@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="client" type="com.cvautomation.web.model.Client"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<section class="panel auth-panel status-panel"
+         th:fragment="statusCard(statusCode, statusLabel, title, message, iconName, portal, primaryHref, primaryLabel, secondaryHref, secondaryLabel)">
+    <div class="brand">
+        <span class="brand-mark">B</span>
+        <span>BLOM Talent Exchange</span>
+    </div>
+
+    <div class="status-icon" th:switch="${iconName}" aria-hidden="true">
+        <svg th:case="'search'" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16.5 16.5 4 4"></path>
+            <path d="M8.5 11h5"></path>
+        </svg>
+        <svg th:case="'lock'" viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+            <path d="M8 10V8a4 4 0 0 1 8 0v2"></path>
+            <path d="M12 14v2"></path>
+        </svg>
+        <svg th:case="'alert'" viewBox="0 0 24 24" fill="none">
+            <path d="M12 4 21 20H3L12 4Z"></path>
+            <path d="M12 9v5"></path>
+            <path d="M12 17h.01"></path>
+        </svg>
+        <svg th:case="'method'" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="5" width="16" height="14" rx="2"></rect>
+            <path d="M8 9h8"></path>
+            <path d="M8 13h5"></path>
+            <path d="m15 13 2 2 3-4"></path>
+        </svg>
+        <svg th:case="'traffic'" viewBox="0 0 24 24" fill="none">
+            <rect x="9" y="3" width="6" height="18" rx="3"></rect>
+            <circle cx="12" cy="8" r="1"></circle>
+            <circle cx="12" cy="12" r="1"></circle>
+            <circle cx="12" cy="16" r="1"></circle>
+        </svg>
+        <svg th:case="'server'" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="5" width="16" height="5" rx="1.5"></rect>
+            <rect x="4" y="14" width="16" height="5" rx="1.5"></rect>
+            <path d="M7 7.5h.01"></path>
+            <path d="M7 16.5h.01"></path>
+            <path d="M10 7.5h7"></path>
+            <path d="M10 16.5h7"></path>
+        </svg>
+        <svg th:case="'wrench'" viewBox="0 0 24 24" fill="none">
+            <path d="M14.5 5.5a4 4 0 0 0 4 4l-8.8 8.8a2.1 2.1 0 0 1-3-3L15.5 6.5a4 4 0 0 0-1-1Z"></path>
+            <path d="M7 17l-2 2"></path>
+        </svg>
+        <svg th:case="'hourglass'" viewBox="0 0 24 24" fill="none">
+            <path d="M7 4h10"></path>
+            <path d="M7 20h10"></path>
+            <path d="M8 4c0 4 3 5 4 8-1 3-4 4-4 8"></path>
+            <path d="M16 4c0 4-3 5-4 8 1 3 4 4 4 8"></path>
+        </svg>
+        <svg th:case="'wallet'" viewBox="0 0 24 24" fill="none">
+            <path d="M5 7h13a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"></path>
+            <path d="M16 13h4"></path>
+            <path d="M17 13h.01"></path>
+            <circle cx="8" cy="12" r="2"></circle>
+        </svg>
+        <svg th:case="'mail'" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="6" width="16" height="12" rx="2"></rect>
+            <path d="m5 8 7 5 7-5"></path>
+            <path d="M16 4v4h4"></path>
+        </svg>
+        <svg th:case="*" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8"></circle>
+            <path d="M12 8v5"></path>
+            <path d="M12 16h.01"></path>
+        </svg>
+    </div>
+
+    <p class="status-kicker">
+        <span th:text="${statusCode}">Status</span>
+        <span th:if="${statusLabel != null}" th:text="${statusLabel}">Page state</span>
+    </p>
+    <h1 th:text="${title}">Something needs attention</h1>
+    <p class="subtle" th:text="${message}">Try again from a known page.</p>
+
+    <div class="status-actions">
+        <a class="button"
+           th:if="${primaryHref != null}"
+           th:href="@{${primaryHref}}"
+           th:text="${primaryLabel != null ? primaryLabel : 'Continue'}">Continue</a>
+        <a class="button"
+           th:if="${primaryHref == null and portal == 'admin'}"
+           th:href="@{/admin/candidates}">Back to admin console</a>
+        <a class="button"
+           th:if="${primaryHref == null and portal == 'client' and client != null}"
+           th:href="@{/{username}/candidates(username=${client.username})}">Back to candidate search</a>
+        <a class="button"
+           th:if="${primaryHref == null and (portal == null or portal == 'auth' or (portal == 'client' and client == null))}"
+           th:href="@{/login}">Sign in</a>
+        <a class="button secondary"
+           th:if="${secondaryHref != null}"
+           th:href="@{${secondaryHref}}"
+           th:text="${secondaryLabel != null ? secondaryLabel : 'More options'}">More options</a>
+    </div>
+</section>
+</body>
+</html>

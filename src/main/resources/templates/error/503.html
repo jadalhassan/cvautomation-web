@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Service Unavailable</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="auth-shell">
+    <section th:replace="~{fragments/status :: statusCard('503', 'Unavailable', 'Service temporarily unavailable', 'The portal is temporarily unavailable. This can happen during maintenance or database recovery.', 'wrench', 'auth', '/login', 'Return to sign-in', null, null)}"></section>
+</main>
+</body>
+</html>

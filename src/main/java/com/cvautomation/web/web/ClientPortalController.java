@@ -16,6 +16,7 @@ import com.cvautomation.web.security.PasswordHashService;
 import com.cvautomation.web.services.EmailVerificationService;
 import com.cvautomation.web.util.CvDownloadResponseFactory;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -199,10 +200,16 @@ public class ClientPortalController {
                              @RequestParam(defaultValue = "newest") String sort,
                              @RequestParam(defaultValue = "0") int page,
                              @PathVariable(required = false) String username,
+                             HttpServletRequest request,
+                             HttpServletResponse servletResponse,
                              HttpSession session,
                              Model model) {
         Optional<Client> client = authenticatedClient(session);
         if (client.isEmpty()) {
+            if (isBareUnknownUsernamePath(username, request)) {
+                servletResponse.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                return "error/404";
+            }
             return "redirect:/login";
         }
         if (shouldRedirectToCanonical(username, client.get())) {
@@ -503,6 +510,7 @@ public class ClientPortalController {
                                   @PathVariable Long id,
                                   HttpSession session,
                                   Model model,
+                                  HttpServletResponse response,
                                   RedirectAttributes redirectAttributes) {
         Optional<Client> client = authenticatedClient(session);
         if (client.isEmpty()) {
@@ -518,8 +526,8 @@ public class ClientPortalController {
 
         Optional<CandidateCV> candidate = candidateApiService.findCandidate(id);
         if (candidate.isEmpty()) {
-            redirectAttributes.addFlashAttribute("error", "Candidate not found.");
-            return redirectToUserPath(client.get(), "/candidates");
+            response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+            return "error/404";
         }
 
         CandidateCV cv = candidate.get();
@@ -550,6 +558,9 @@ public class ClientPortalController {
         }
 
         Optional<CandidateCV> candidate = candidateApiService.findDownloadableCandidate(client.get().getId(), id);
+        if (candidateApiService.findCandidate(id).isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
         if (candidate.isEmpty()) {
             return ResponseEntity.status(403).body("Open this profile before downloading the CV.");
         }
@@ -576,6 +587,14 @@ public class ClientPortalController {
 
     private boolean shouldRedirectToCanonical(String username, Client client) {
         return username == null || "client".equalsIgnoreCase(username) || !client.getUsername().equalsIgnoreCase(username);
+    }
+
+    private boolean isBareUnknownUsernamePath(String username, HttpServletRequest request) {
+        if (username == null || "client".equalsIgnoreCase(username)) {
+            return false;
+        }
+        String requestUri = request.getRequestURI();
+        return requestUri != null && requestUri.equals("/" + username);
     }
 
     private String redirectToCandidateList(Client client, String track, int page) {

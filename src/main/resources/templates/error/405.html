@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Method Not Allowed</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="auth-shell">
+    <section th:replace="~{fragments/status :: statusCard('405', 'Method Not Allowed', 'This action is not available here', 'Open the page normally and use the available controls to continue.', 'method', 'auth', '/login', 'Return to sign-in', null, null)}"></section>
+</main>
+</body>
+</html>

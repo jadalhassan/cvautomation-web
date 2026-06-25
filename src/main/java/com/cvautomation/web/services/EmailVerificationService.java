@@ -88,6 +88,14 @@ public class EmailVerificationService {
     }
 
     @Transactional
+    public void resendVerificationEmailIfNeeded(Client client) {
+        if (client == null || client.isEmailVerified()) {
+            return;
+        }
+        sendVerificationEmail(client);
+    }
+
+    @Transactional
     public boolean verifyEmail(String rawToken) {
         Optional<EmailVerificationToken> verificationToken = findUsableToken(rawToken);
         if (verificationToken.isEmpty()) {

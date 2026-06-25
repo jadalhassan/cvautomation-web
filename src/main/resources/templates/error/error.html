@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<!--/*@thymesVar id="status" type="java.lang.Integer"*/-->
+<!--/*@thymesVar id="error" type="java.lang.String"*/-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Request Error</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="auth-shell"
+      th:with="safeStatus=${status != null ? status : 'Error'}, safeError=${error != null ? error : 'Request Error'}">
+    <section th:replace="~{fragments/status :: statusCard(${safeStatus}, ${safeError}, 'Request could not be completed', 'Try again from a known page. No technical details are shown here for security.', 'alert', 'auth', '/login', 'Return to sign-in', null, null)}"></section>
+</main>
+</body>
+</html>

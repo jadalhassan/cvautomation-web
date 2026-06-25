@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bad Request</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="auth-shell">
+    <section th:replace="~{fragments/status :: statusCard('400', 'Bad Request', 'Request could not be processed', 'Check the form or link and try again from a valid page.', 'alert', 'auth', '/login', 'Return to sign-in', null, null)}"></section>
+</main>
+</body>
+</html>

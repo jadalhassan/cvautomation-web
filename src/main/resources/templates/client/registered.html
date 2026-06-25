@@ -18,7 +18,10 @@
         <p class="eyebrow">Account Created</p>
         <h1 th:text="${clientName}">User name</h1>
         <div class="notice success" th:text="${message}">Account created. Check your email to verify the account before signing in.</div>
-        <a class="button" th:href="@{/login}">Return to sign-in</a>
+        <div class="actions">
+            <a class="button" th:href="@{/login}">Return to sign-in</a>
+            <a class="button ghost" th:href="@{/resend-verification}">Resend verification</a>
+        </div>
     </section>
 </main>
 </body>

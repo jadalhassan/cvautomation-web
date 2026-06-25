@@ -72,6 +72,33 @@ class EmailVerificationServiceTest {
         verify(clientRepository, never()).save(any(Client.class));
     }
 
+    @Test
+    void resendSkipsAlreadyVerifiedAccount() {
+        EmailVerificationTokenRepository tokenRepository = mock(EmailVerificationTokenRepository.class);
+        OutboundMailClient mailClient = mock(OutboundMailClient.class);
+        EmailVerificationService service = service(mock(ClientRepository.class), tokenRepository, mailClient);
+        Client client = client();
+        client.setEmailVerified(true);
+
+        service.resendVerificationEmailIfNeeded(client);
+
+        verify(tokenRepository, never()).save(any(EmailVerificationToken.class));
+        verify(mailClient, never()).sendMail(any(), any(), any());
+    }
+
+    @Test
+    void resendCreatesFreshTokenForUnverifiedAccount() {
+        EmailVerificationTokenRepository tokenRepository = mock(EmailVerificationTokenRepository.class);
+        OutboundMailClient mailClient = mock(OutboundMailClient.class);
+        when(tokenRepository.save(any(EmailVerificationToken.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        EmailVerificationService service = service(mock(ClientRepository.class), tokenRepository, mailClient);
+
+        service.resendVerificationEmailIfNeeded(client());
+
+        verify(tokenRepository).save(any(EmailVerificationToken.class));
+        verify(mailClient).sendMail(eq("client@example.com"), any(), any());
+    }
+
     private EmailVerificationService service(ClientRepository clientRepository,
                                              EmailVerificationTokenRepository tokenRepository,
                                              OutboundMailClient mailClient) {

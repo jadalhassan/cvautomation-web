@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Too Many Requests</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="auth-shell">
+    <section th:replace="~{fragments/status :: statusCard('429', 'Too Many Requests', 'Please slow down', 'Too many requests were received in a short period. Wait a moment and try again.', 'traffic', 'auth', '/login', 'Return to sign-in', null, null)}"></section>
+</main>
+</body>
+</html>

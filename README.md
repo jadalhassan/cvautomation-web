@@ -95,6 +95,12 @@ Password:
 mvn clean install
 ```
 
+Run the test suite with:
+
+```bash
+mvn test
+```
+
 ## Run
 
 ```bash
@@ -108,6 +114,7 @@ Use JDK 17. If your IDE defaults to a newer JDK, set the project SDK and run con
 ## Main Pages And Endpoints
 
 - `/login`
+- `/resend-verification`
 - `/admin/users`
 - `/admin/candidates`
 - `/admin/purchases`
@@ -119,15 +126,31 @@ Use JDK 17. If your IDE defaults to a newer JDK, set the project SDK and run con
 - `/api/v1/tracks/{track}/candidates`
 - `/api/v1/candidates/{candidateId}`
 - `/api/v1/candidates/{candidateId}/cv`
+- `/actuator/health`
 - `/swagger-ui.html`
 - `/h2-console`
+
+## Production Readiness
+
+The web app renders safe Thymeleaf error pages for common browser errors, including 400, 401, 403, 404, 405, 429, 500, 503, and a generic fallback. API controller errors return JSON and do not expose stack traces, database paths, tokens, or exception details.
+
+Spring Boot Actuator is enabled only for `/actuator/health`. Details are hidden, but the endpoint includes the standard database health contributor internally, so uptime monitors can detect shared H2 connectivity or lock problems before users hit portal errors.
+
+The portal includes `favicon.ico` and `robots.txt`. The robots policy is conservative: admin, API, H2, Swagger, and private client paths are disallowed from indexing.
+
+Clients can request a new verification email at `/resend-verification`. The public response is intentionally generic so the flow does not reveal whether an email address belongs to an account. The action is CSRF-protected and rate-limited.
+
+Rate limiting is currently in-memory and single-instance. API limits and verification resend limits reset on application restart and are not shared across multiple web app instances. Before horizontal scaling, replace the `RateLimiter` implementations with a distributed option such as Redis-backed Bucket4j or another shared token-bucket implementation.
 
 ## Troubleshooting
 
 - If startup fails with schema validation errors, run `cvautomation-email-worker` first so Flyway applies migrations.
 - If the database connection fails, verify both apps point to the same H2 file path in `application-local.properties`.
+- If `/actuator/health` is not `UP`, check whether the shared H2 file is locked by another process or whether the configured path differs from the worker.
 - If password reset or verification emails do not send, configure the optional SMTP or Graph variables.
 
 ## Notes
 
 The original project did not include full job-track or keyword-set CRUD screens. This split preserves existing candidate search/filtering by track and matched keyword without adding new UI workflows.
+
+This web project intentionally does not include email inbox polling, attachment parsing, Flyway migrations, or worker scheduling. Those remain responsibilities of the separate `cvautomation-email-worker` project.

@@ -1,6 +1,7 @@
 package com.cvautomation.web.api;
 
 import com.cvautomation.web.config.AppProperties;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.Clock;
@@ -10,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 @Service
-public class ClientRateLimiter {
+public class ClientRateLimiter implements RateLimiter<Long> {
 
     private static final Duration WINDOW = Duration.ofMinutes(1);
 
@@ -18,19 +19,23 @@ public class ClientRateLimiter {
     private final Clock clock;
     private final ConcurrentMap<Long, RateLimitBucket> buckets = new ConcurrentHashMap<>();
 
+    @Autowired
     public ClientRateLimiter(AppProperties properties) {
-        this.properties = properties;
-        this.clock = Clock.systemUTC();
+        this(properties, Clock.systemUTC());
     }
 
+    ClientRateLimiter(AppProperties properties, Clock clock) {
+        this.properties = properties;
+        this.clock = clock;
+    }
+
+    @Override
     public boolean isRateLimited(Long clientId) {
         int limit = properties.getApi().getRateLimitPerMinute();
         if (limit <= 0) {
             return false;
         }
 
-        // In-memory limiting is intentionally simple for this project timeline.
-        // Buckets reset on application restart and are not shared between instances.
         RateLimitBucket bucket = buckets.computeIfAbsent(clientId, ignored -> new RateLimitBucket(clock.instant(), 0));
         synchronized (bucket) {
             Instant now = clock.instant();

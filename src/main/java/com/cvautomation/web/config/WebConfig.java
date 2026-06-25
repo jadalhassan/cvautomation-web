@@ -26,6 +26,7 @@ public class WebConfig implements WebMvcConfigurer {
                         "/client/**",
                         "/login",
                         "/register",
+                        "/resend-verification",
                         "/forgot-password",
                         "/reset-password",
                         "/*/logout",

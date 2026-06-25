@@ -18,6 +18,7 @@ public class AppProperties {
     private final Viewer viewer = new Viewer();
     private final Runner runner = new Runner();
     private final Api api = new Api();
+    private final Verification verification = new Verification();
     private final Admin admin = new Admin();
     private final H2Console h2Console = new H2Console();
 
@@ -34,6 +35,12 @@ public class AppProperties {
     @Setter
     public static class Api {
         private int rateLimitPerMinute = 30;
+    }
+
+    @Getter
+    @Setter
+    public static class Verification {
+        private int resendRateLimitPerHour = 3;
     }
 
     @Getter

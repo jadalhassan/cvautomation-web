@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign-in Required</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="auth-shell">
+    <section th:replace="~{fragments/status :: statusCard('401', 'Unauthorized', 'Sign-in required', 'Sign in before opening this page or downloading protected files.', 'lock', 'auth', '/login', 'Sign in', null, null)}"></section>
+</main>
+</body>
+</html>
