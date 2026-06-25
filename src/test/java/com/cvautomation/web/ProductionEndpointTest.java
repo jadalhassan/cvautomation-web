@@ -38,9 +38,6 @@ class ProductionEndpointTest {
 
     @Test
     void staticAssetsAreServed() throws Exception {
-        mockMvc.perform(get("/favicon.ico"))
-                .andExpect(status().isOk());
-
         mockMvc.perform(get("/robots.txt"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Disallow: /admin/")));

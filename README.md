@@ -136,7 +136,7 @@ The web app renders safe Thymeleaf error pages for common browser errors, includ
 
 Spring Boot Actuator is enabled only for `/actuator/health`. Details are hidden, but the endpoint includes the standard database health contributor internally, so uptime monitors can detect shared H2 connectivity or lock problems before users hit portal errors.
 
-The portal includes `favicon.ico` and `robots.txt`. The robots policy is conservative: admin, API, H2, Swagger, and private client paths are disallowed from indexing.
+The portal includes `robots.txt`. The robots policy is conservative: admin, API, H2, Swagger, and private client paths are disallowed from indexing.
 
 Clients can request a new verification email at `/resend-verification`. The public response is intentionally generic so the flow does not reveal whether an email address belongs to an account. The action is CSRF-protected and rate-limited.
 
